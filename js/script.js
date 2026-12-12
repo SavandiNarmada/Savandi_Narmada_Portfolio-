@@ -16,7 +16,7 @@ window.onscroll = () => {
 
 window.addEventListener('DOMContentLoaded', () => {
     const typingText = document.querySelector('.typing');
-    const skills = ['Undergraduate Student', 'ICT Tutor','UI/UX Designer', 'Front-end Developer'];
+    const skills = ['Digital Marketing Executive','Computer Science Graduate', 'Front-end Developer','UI/UX Designer', 'ICT Tutor'];
   
     let index = 0;
     let charIndex = 0;
