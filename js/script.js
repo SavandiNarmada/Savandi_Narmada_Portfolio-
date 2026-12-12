@@ -19,7 +19,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (!typingText) return;
 
   const skills = [
-    'Digital Marketing Executive',
+    'Digital Marketing and Content Creation',
     'Computer Science Graduate',
     'Front-End Developer',
     'UI/UX Designer',
