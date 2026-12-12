@@ -15,31 +15,42 @@ window.onscroll = () => {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-    const typingText = document.querySelector('.typing');
-    const skills = ['Digital Marketing Executive','Computer Science Graduate', 'Front-end Developer','UI/UX Designer', 'ICT Tutor'];
-  
-    let index = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-  
-    function type() {
-      const skill = skills[index];
-      if (isDeleting) {
-        typingText.textContent = skill.slice(0, charIndex--);
-        if (charIndex === 0) {
-          isDeleting = false;
-          index = (index + 1) % skills.length;
-        }
-      } else {
-        typingText.textContent = skill.slice(0, charIndex++);
-        if (charIndex === skill.length + 1) {
-          isDeleting = true;
-          charIndex = skill.length;
-        }
-      }
-      const typingSpeed = isDeleting ? 50 : 200;
-      setTimeout(type, typingSpeed);
+  const typingText = document.querySelector('.typing');
+  if (!typingText) return;
+
+  const skills = [
+    'Digital Marketing Executive',
+    'Computer Science Graduate',
+    'Front-End Developer',
+    'UI/UX Designer',
+    'ICT Tutor',
+  ];
+
+  let index = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function type() {
+    const skill = skills[index];
+
+    charIndex += isDeleting ? -1 : 1;
+    typingText.textContent = skill.slice(0, charIndex);
+
+    if (!isDeleting && charIndex === skill.length) {
+      isDeleting = true;
+      setTimeout(type, 1600);
+      return;
     }
-  
-    type();
-  });
+
+    if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      index = (index + 1) % skills.length;
+      setTimeout(type, 300);
+      return;
+    }
+
+    setTimeout(type, isDeleting ? 45 : 85);
+  }
+
+  type();
+});
